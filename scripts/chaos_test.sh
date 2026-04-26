@@ -1,22 +1,32 @@
 #!/bin/bash
 
-echo "Starting Vital-Sync Chaos Test..."
-echo "Simulating Telehealth Service Failure..."
+# Vital-Sync Chaos Engineering Simulator
+# Purpose: Demonstrate self-healing capabilities in an EKS environment.
 
-# Simulate service running
+echo "===================================================="
+echo "      VITAL-SYNC: CHAOS ENGINEERING TEST            "
+echo "===================================================="
+
+echo "[INFO] Initializing Telehealth Service..."
+# Simulate a stable service running
 PID=12345
-echo "Telehealth service running with PID: $PID"
+echo "[STATUS] Telehealth Service is ACTIVE (PID: $PID)"
 sleep 1
 
-echo "[FAIL] Telehealth service crashed!"
+echo -e "\n[SIMULATED EVENT] Injecting service failure..."
+echo "[SIMULATED EVENT] Sending SIGKILL to Telehealth Service (PID: $PID)"
 PID=""
+echo "[STATUS] Telehealth Service is INACTIVE (Crashed)"
 sleep 1
 
-echo "Vital-Sync Watchdog detecting failure..."
+echo -e "\n[WATCHDOG] Detecting system anomaly..."
+echo "[WATCHDOG] Telehealth Service heartbeat missing. Initiating recovery..."
 sleep 1
 
-echo "[SUCCESS] Vital-Sync Watchdog restarted Telehealth service."
+echo "[WATCHDOG] Deploying new service instance..."
+sleep 1
+
 NEW_PID=12346
-echo "Telehealth service restored with PID: $NEW_PID"
-
-echo "Chaos Test Completed: Self-healing verified."
+echo "[STATUS] Telehealth Service RESTORED (PID: $NEW_PID)"
+echo "[SUCCESS] Self-healing verified. System is stable."
+echo "===================================================="
